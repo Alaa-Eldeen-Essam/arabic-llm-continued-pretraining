@@ -11,6 +11,21 @@ All outputs, models, caches, logs, and temporary files stay under this project:
 
 `/path/to/arabic-llm-pipeline`
 
+
+## Results (one real training run)
+
+| | |
+|---|---|
+| Source documents | 304 files, 3.19 GB (PDF, DOCX, DOC, TXT) |
+| Arabic OCR | 12,194 pages → 11,496 clean pages after cleaning |
+| Dataset | 70 documents → JSONL (67 train / 3 validation), 19.7 MB of text |
+| Training | LoRA continued pretraining of Qwen2.5-3B-Instruct (4-bit, Unsloth), 1 epoch, 102 steps, 67 min on one RTX 3060 Laptop GPU (6 GB) |
+| Training loss | 2.82 → 2.52 |
+
+![Training loss curve](docs/images/training_loss_curve.png)
+
+![Pipeline overview](docs/images/pipeline_overview.png)
+
 ## Design Rules
 
 - Each numbered script is standalone and can be run independently after its
