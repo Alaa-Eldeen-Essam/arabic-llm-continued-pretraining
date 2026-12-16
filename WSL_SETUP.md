@@ -164,9 +164,16 @@ Offline export creates the merged Hugging Face model only:
 python scripts/07_export_model.py --offline
 ```
 
-GGUF conversion is explicit because it may need llama.cpp, CMake, and Python
-packages. Do not run this in offline mode:
+GGUF conversion is the required step between merged-model export and Ollama
+Modelfile creation. It is explicit because it needs a local llama.cpp checkout
+and a built `llama-quantize` binary. Build and convert using the local checkout:
 
 ```bash
-python scripts/07_export_model.py --gguf
+python scripts/08_convert_merged_to_gguf.py --build-llama-cpp
+```
+
+Only after a `.gguf` file exists in `models/gguf`, create the Ollama Modelfile:
+
+```bash
+python scripts/08_create_ollama_modelfile.py
 ```

@@ -29,5 +29,6 @@ files:
   download_report: "data/reports/download_report.json"
   train_report: "data/reports/train_metrics.json"
   export_report: "data/reports/export_report.json"
+  gguf_report: "data/reports/gguf_report.json"
   modelfile_report: "data/reports/modelfile_report.json"
   smoke_report: "data/reports/smoke_report.json"

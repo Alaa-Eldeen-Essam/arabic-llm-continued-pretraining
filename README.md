@@ -63,10 +63,16 @@ All outputs, models, caches, logs, and temporary files stay under this project:
    Exports the adapter to a merged Hugging Face model. GGUF is skipped by
    default because conversion may require llama.cpp and package installation.
 
-9. `scripts/08_create_ollama_modelfile.py`
-   Creates an Ollama `Modelfile` for the exported GGUF.
+9. `scripts/08_convert_merged_to_gguf.py`
+   Converts the merged Hugging Face model into GGUF using the local llama.cpp
+   checkout. It can build local llama.cpp with CMake when `--build-llama-cpp`
+   is passed.
 
-10. `scripts/09_smoke_test_model.py`
+10. `scripts/08_create_ollama_modelfile.py`
+    Creates an Ollama `Modelfile` for the GGUF created by
+    `08_convert_merged_to_gguf.py`.
+
+11. `scripts/09_smoke_test_model.py`
     Checks exported artifacts and optionally runs a local Ollama prompt.
 
 ## Offline-Safe Order
@@ -126,15 +132,24 @@ Training and export should be run only after the dataset and local model exist:
 ```bash
 python scripts/06_train_unsloth_cpt.py --offline
 python scripts/07_export_model.py --offline
-python scripts/08_create_ollama_modelfile.py
-python scripts/09_smoke_test_model.py
 ```
 
-GGUF export is intentionally not part of offline export. Only run it after a
-working local llama.cpp conversion toolchain is prepared:
+GGUF conversion is the required step between merged-model export and Ollama
+Modelfile creation. It is intentionally separate from `07_export_model.py`
+because it depends on a local llama.cpp checkout and built conversion tools.
+If the checkout already exists, this command can build it locally without
+downloading model files:
 
 ```bash
-python scripts/07_export_model.py --gguf
+python scripts/08_convert_merged_to_gguf.py --build-llama-cpp
+```
+
+Only after a `.gguf` file exists in `models/gguf`, create the Ollama Modelfile
+and run the smoke check:
+
+```bash
+python scripts/08_create_ollama_modelfile.py
+python scripts/09_smoke_test_model.py
 ```
 
 To rebuild any phase intentionally, add `--restart` to that phase command. For

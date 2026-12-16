@@ -35,8 +35,8 @@ def find_gguf(gguf_dir: Path, preferred_name: str) -> Path:
 def main() -> int:
     """Run the Ollama Modelfile creation CLI phase.
 
-    Needed as phase 08 to prepare local Ollama import metadata for the exported
-    GGUF model. Used after export.
+    Needed to prepare local Ollama import metadata for the GGUF model. Used
+    after `08_convert_merged_to_gguf.py` creates a `.gguf` file.
 
     Inputs: command-line arguments and Ollama/model config.
     Outputs: exit code, Modelfile, and Modelfile report.
@@ -50,9 +50,24 @@ def main() -> int:
     model_cfg = cfg["model"]
     ollama_cfg = cfg["ollama"]
     gguf_dir = project_path(model_cfg["gguf_dir"])
-    gguf_path = find_gguf(gguf_dir, model_cfg["gguf_filename"])
     modelfile = gguf_dir / "Modelfile"
     report_path = configured_file("modelfile_report")
+    try:
+        gguf_path = find_gguf(gguf_dir, model_cfg["gguf_filename"])
+    except FileNotFoundError:
+        write_json(
+            report_path,
+            {
+                "timestamp_utc": now_utc(),
+                "status": "skipped_no_gguf",
+                "model_name": ollama_cfg["model_name"],
+                "gguf_dir": str(gguf_dir),
+                "message": "No GGUF file exists. Create GGUF before creating an Ollama Modelfile.",
+            },
+        )
+        print(f"No GGUF file found in: {gguf_dir}")
+        print("Modelfile was not created. First create a GGUF model, then rerun this script.")
+        return 1
     restart = args.restart or args.force
     if modelfile.exists() and report_path.exists() and not restart:
         print(f"Modelfile already exists, skipping. Use --restart to rebuild: {modelfile}")
