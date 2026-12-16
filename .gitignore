@@ -1,0 +1,10 @@
+*.jsonl
+*.pyc
+data/**
+!data/**/
+models/**
+!models/**/
+cache/**
+!cache/**/
+unsloth_compiled_cache/**
+!unsloth_compiled_cache/**/

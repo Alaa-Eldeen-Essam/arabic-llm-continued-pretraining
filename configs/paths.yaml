@@ -1,0 +1,33 @@
+# Source documents to train on (relative to the repo, or absolute). Override with SOURCE_ROOT.
+source_root: "data/source"
+
+folders:
+  inventory: "data/inventory"
+  ocr_raw: "data/ocr_raw"
+  cleaned: "data/cleaned"
+  dataset: "data/dataset"
+  reports: "data/reports"
+  logs: "logs"
+  cache: "cache"
+  models_base: "models/base"
+  models_adapters: "models/adapters"
+  models_merged: "models/merged"
+  models_gguf: "models/gguf"
+
+files:
+  manifest: "data/inventory/source_manifest.jsonl"
+  inventory_summary: "data/reports/inventory_summary.json"
+  environment_report: "data/reports/environment_report.json"
+  ocr_pages: "data/ocr_raw/pages.jsonl"
+  ocr_report: "data/reports/ocr_report.json"
+  ocr_progress: "data/reports/ocr_progress.json"
+  clean_pages: "data/cleaned/clean_pages.jsonl"
+  cleaning_report: "data/reports/cleaning_report.json"
+  train_dataset: "data/dataset/train.jsonl"
+  validation_dataset: "data/dataset/validation.jsonl"
+  dataset_report: "data/reports/dataset_report.json"
+  download_report: "data/reports/download_report.json"
+  train_report: "data/reports/train_metrics.json"
+  export_report: "data/reports/export_report.json"
+  modelfile_report: "data/reports/modelfile_report.json"
+  smoke_report: "data/reports/smoke_report.json"
