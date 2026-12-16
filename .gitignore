@@ -8,3 +8,6 @@ cache/**
 !cache/**/
 unsloth_compiled_cache/**
 !unsloth_compiled_cache/**/
+
+# Local machine paths (real PROJECT_ROOT / SOURCE_ROOT)
+.env
